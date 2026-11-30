@@ -6,6 +6,7 @@
   const HUMAN_INPUT_NODE = "humanInputAgentflow_0";
   const APPROVAL_PREFIX = "**Please approve this action.**";
   const REQUEST_TIMEOUT_MS = 180000;
+  const EMPTY_REPLY_TEXT = "The assistant didn't produce an answer this time. Please ask again.";
   const STATUS_INTERVAL_MS = 4000;
   const STORAGE_KEY = "aw-assistant-chat-v1";
   const MAX_STORED_MESSAGES = 60;
@@ -235,6 +236,8 @@
     if (/json/i.test(contentType) || /^\s*\{/.test(text)) {
       try {
         const data = JSON.parse(text);
+        // A raw LangChain message means the model wrote no visible text (only hidden reasoning).
+        if (data && data.lc && data.kwargs) return typeof data.kwargs.content === "string" ? data.kwargs.content : "";
         if (data && typeof data.text === "string") return data.text;
         if (data && typeof data.message === "string") return data.message;
       } catch (e) { /* not JSON: use the plain-text body */ }
@@ -254,7 +257,7 @@
       });
       const reply = readReply(await res.text(), res.headers.get("content-type") || "");
       if (!res.ok) throw new Error("The assistant returned an error (HTTP " + res.status + ")" + (reply ? ": " + reply.slice(0, 300) : "."));
-      return reply.trim() || "The assistant returned an empty reply. Please try again.";
+      return reply.trim();
     } catch (err) {
       if (err.name === "AbortError") throw new Error("The assistant took longer than 3 minutes to reply. Please try again.");
       if (err instanceof TypeError) throw new Error("Couldn't reach the assistant. Check your connection and try again.");
@@ -268,7 +271,10 @@
     setBusy(true);
     const stopThinking = showThinking();
     try {
-      const reply = await callApex(body);
+      let reply = await callApex(body);
+      // The model sometimes returns no text; retry a new question once (never an approval, which must not run twice).
+      if (!reply && !body.humanInput) reply = await callApex(body);
+      if (!reply) reply = EMPTY_REPLY_TEXT;
       const kind = reply.startsWith(APPROVAL_PREFIX) ? "approval" : "answer";
       state.messages = [...state.messages, { role: "bot", kind, text: reply }];
     } catch (err) {
