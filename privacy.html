@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Privacy · AsterWorks Assistant</title>
+  <link rel="icon" type="image/png" href="assets/aziro-logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="aziro.css" />
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+  <header class="az-topbar">
+    <div class="az-topbar-inner">
+      <a class="az-brand" href="./">
+        <img src="assets/aziro-logo.png" alt="Aziro" width="40" height="40" />
+        <span class="az-brand-divider" aria-hidden="true"></span>
+        <span class="az-brand-name">AsterWorks Assistant</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="az-card" style="padding:28px;max-width:760px;margin:24px auto;line-height:1.6">
+      <span class="az-eyebrow">Privacy</span>
+      <h1>Privacy notice</h1>
+      <p>AsterWorks Assistant is a demo. It runs only on the fictional AsterWorks company data: test Jira, Confluence,
+        Slack, GitHub, Google Drive and Gmail accounts created for the demo. It is not meant for real personal data.</p>
+      <h2>What the Google connection does</h2>
+      <ul>
+        <li><strong>Gmail:</strong> reads and searches the demo mailbox, and sends an email only after a person approves it
+          in the chat. Recipients are limited to an allowlist.</li>
+        <li><strong>Google Drive:</strong> lists and reads only the files the app created itself (the <code>drive.file</code> scope).</li>
+      </ul>
+      <h2>What is stored</h2>
+      <p>Questions and answers pass through the Apex flow and the tools server to produce an answer. The tools server keeps
+        no copy of them. Google data is never sold, shared with third parties, or used for advertising or model training.</p>
+      <h2>Contact</h2>
+      <p>Questions about this demo: <a href="https://www.aziro.com/" target="_blank" rel="noopener">Aziro</a>.</p>
+      <p><a href="./">Back to the assistant</a></p>
+    </section>
+  </main>
+
+  <footer class="az-footer">
+    <img src="assets/aziro-logo.png" alt="" width="28" height="28" />
+    <span>AsterWorks Assistant · Built by <a href="https://www.aziro.com/" target="_blank" rel="noopener">Aziro</a></span>
+  </footer>
+</body>
+</html>
