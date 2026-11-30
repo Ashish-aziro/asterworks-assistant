@@ -77,9 +77,23 @@
     if (last < text.length) parent.append(text.slice(last));
   }
 
+  // A "citation" whose target is not a web address, e.g. [SEARCHED](#): the model citing an evidence heading.
+  const FAKE_LINK = String.raw`\[[^\]\n]+\]\((?!https?:\/\/)[^)\s]*\)`;
+  const FAKE_CITATION = new RegExp(String.raw`\s*\((?:\s*${FAKE_LINK}\s*[;,]?)+\)`, "g");
+  const FAKE_LIST_ITEM = new RegExp(String.raw`^\s*(?:[-*•]|\d+[.)])\s+${FAKE_LINK}\s*$`, "gm");
+  const EMPTY_SOURCES = /\n\s*(?:\*\*)?Sources:?(?:\*\*)?\s*$/i;
+
+  function dropFakeCitations(text) {
+    return text
+      .replace(FAKE_CITATION, "")
+      .replace(FAKE_LIST_ITEM, "")
+      .replace(new RegExp(String.raw`\[([^\]\n]+)\]\((?!https?:\/\/)[^)\s]*\)`, "g"), "$1")
+      .replace(EMPTY_SOURCES, "");
+  }
+
   function markdown(text) {
     const root = document.createDocumentFragment();
-    const lines = String(text || "").replace(/\r\n?/g, "\n").split("\n");
+    const lines = dropFakeCitations(String(text || "").replace(/\r\n?/g, "\n")).split("\n");
     let para = null;
     let list = null;
     const closeAll = () => { para = null; list = null; };
